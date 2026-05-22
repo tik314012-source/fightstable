@@ -3,7 +3,6 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Features from '@/components/Features';
 import AppShowcase from '@/components/AppShowcase';
-import Testimonial from '@/components/Testimonial';
 import FounderSection from '@/components/FounderSection';
 import PaymentMethods from '@/components/PaymentMethods';
 import MobileApp from '@/components/MobileApp';
@@ -19,7 +18,6 @@ export default function Home() {
         <Hero />
         <Features />
         <AppShowcase />
-        <Testimonial />
         <FounderSection />
         <PaymentMethods />
         <MobileApp />
