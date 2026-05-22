@@ -17,6 +17,7 @@ export default function MobileApp() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           {/* Left: Text content */}
           <motion.div
+            className="flex flex-col items-center text-center md:items-start md:text-left"
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -38,7 +39,7 @@ export default function MobileApp() {
             </p>
 
             {/* Store badges */}
-            <div className="flex flex-wrap gap-4 mb-6">
+            <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-6">
               <a href="#" className="block">
                 <img
                   src={googlePlayBadge}
