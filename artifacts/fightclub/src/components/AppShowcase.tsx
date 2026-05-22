@@ -1,130 +1,129 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
+import screen2 from '@assets/app_screen_2_1779437590444.png';
+import screen3 from '@assets/app_screen_3_1779437590445.png';
+import screen4 from '@assets/app_screen_04_1_1779437590445.png';
+
+const points = [
+  'Add And Manage Members',
+  "Track Who's Paid And Who Hasn't",
+  'Accept Payments',
+  'Automate Reminders',
+  'Chat With Your Team',
+];
 
 export default function AppShowcase() {
-  const points = [
-    "Clean, intuitive mobile-first interface",
-    "Self-service member portal",
-    "Digital waivers and sign-ups",
-    "Real-time attendance tracking"
-  ];
-
   return (
-    <section className="py-24 bg-secondary/30 relative border-y border-border/40">
-      <div className="container px-4 md:px-6">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-24">
-          
-          <motion.div 
-            className="flex-1 w-full max-w-xl lg:max-w-none"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+    <section id="about" className="relative bg-black overflow-hidden py-24">
+      {/* Red glow left */}
+      <div className="absolute left-0 top-1/2 -translate-y-1/2 w-80 h-80 bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
+
+      {/* FIGHT STA watermark */}
+      <div className="absolute bottom-0 left-0 font-bebas text-[14vw] text-white/[0.03] leading-none select-none pointer-events-none whitespace-nowrap">
+        FIGHT STA
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        {/* Left: Copy */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="flex flex-col justify-center"
+        >
+          <span className="text-primary text-xs font-bold tracking-widest uppercase mb-4" data-testid="label-showcase">
+            INSIDE FIGHTSTABLE
+          </span>
+
+          <h2 className="font-bebas text-5xl md:text-6xl lg:text-7xl text-white uppercase leading-[0.92] mb-5" data-testid="heading-showcase">
+            EVERYTHING YOU NEED<br />
+            TO RUN YOUR CLUB
+          </h2>
+
+          <p className="text-gray-400 text-sm mb-8 leading-relaxed max-w-sm" data-testid="text-showcase-desc">
+            Built specifically for coaches and their teams.<br />
+            Just what you actually need.
+          </p>
+
+          <ul className="space-y-3 mb-10">
+            {points.map((point, i) => (
+              <li key={i} className="flex items-center gap-3 text-white text-sm font-medium" data-testid={`item-feature-${i}`}>
+                <CheckCircle2 className="text-primary h-4 w-4 flex-shrink-0" />
+                {point}
+              </li>
+            ))}
+          </ul>
+
+          <a
+            href="#"
+            className="inline-flex items-center gap-2 text-primary font-semibold text-sm hover:gap-3 transition-all"
+            data-testid="link-download"
           >
-            <div className="relative mx-auto w-[280px] h-[580px] sm:w-[320px] sm:h-[650px] bg-black rounded-[3rem] border-[8px] border-zinc-800 shadow-2xl overflow-hidden">
-              {/* Phone Notch */}
-              <div className="absolute top-0 inset-x-0 h-6 bg-zinc-800 rounded-b-3xl w-40 mx-auto z-20"></div>
-              
-              {/* Mock App UI */}
-              <div className="absolute inset-0 bg-background pt-12 px-4 pb-6 flex flex-col gap-4 z-10 overflow-hidden">
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <h3 className="font-bebas tracking-wide text-xl">DASHBOARD</h3>
-                    <p className="text-xs text-muted-foreground">Today's Overview</p>
-                  </div>
-                  <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
-                    <span className="font-bebas text-primary">JD</span>
-                  </div>
-                </div>
+            Download Now <span className="text-lg">→</span>
+          </a>
+        </motion.div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-card rounded-xl p-3 border border-border/50">
-                    <p className="text-xs text-muted-foreground mb-1">Total Members</p>
-                    <p className="font-bebas text-2xl text-white">248</p>
-                    <p className="text-[10px] text-green-500">+12 this month</p>
-                  </div>
-                  <div className="bg-card rounded-xl p-3 border border-border/50">
-                    <p className="text-xs text-muted-foreground mb-1">Revenue</p>
-                    <p className="font-bebas text-2xl text-white">$14.2k</p>
-                    <p className="text-[10px] text-green-500">+8% this month</p>
-                  </div>
-                </div>
+        {/* Right: Staggered phone screenshots */}
+        <div className="relative flex items-center justify-center h-[520px] md:h-[600px]">
 
-                <div className="mt-2 flex-1 flex flex-col gap-2">
-                  <h4 className="font-bebas tracking-wide text-lg text-muted-foreground border-b border-border/50 pb-1">TODAY'S CLASSES</h4>
-                  
-                  <div className="bg-card rounded-xl p-3 border border-border/50 border-l-4 border-l-primary flex justify-between items-center">
-                    <div>
-                      <p className="font-bold text-sm">Muay Thai Fundamentals</p>
-                      <p className="text-xs text-muted-foreground">17:00 - 18:30 • Coach Mike</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-bebas text-xl">18/24</p>
-                    </div>
-                  </div>
-                  
-                  <div className="bg-card rounded-xl p-3 border border-border/50 border-l-4 border-l-blue-500 flex justify-between items-center">
-                    <div>
-                      <p className="font-bold text-sm">BJJ No-Gi Advanced</p>
-                      <p className="text-xs text-muted-foreground">18:30 - 20:00 • Coach Sarah</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-bebas text-xl">22/24</p>
-                    </div>
-                  </div>
-                  
-                  <div className="bg-card rounded-xl p-3 border border-border/50 border-l-4 border-l-zinc-500 flex justify-between items-center opacity-60">
-                    <div>
-                      <p className="font-bold text-sm">Open Mat</p>
-                      <p className="text-xs text-muted-foreground">20:00 - 21:30</p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-bebas text-xl">--/--</p>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Bottom Nav Bar */}
-                <div className="h-16 bg-card border-t border-border/50 absolute bottom-0 left-0 right-0 flex justify-around items-center px-6">
-                  <div className="h-1 w-12 bg-white rounded-full absolute bottom-2 left-1/2 -translate-x-1/2"></div>
-                  <div className="w-6 h-6 rounded bg-primary"></div>
-                  <div className="w-6 h-6 rounded bg-muted"></div>
-                  <div className="w-6 h-6 rounded bg-muted"></div>
-                  <div className="w-6 h-6 rounded bg-muted"></div>
-                </div>
-              </div>
-              
-              {/* Glow Effect Behind Phone */}
-              <div className="absolute -inset-4 bg-primary/20 blur-3xl -z-10 rounded-full"></div>
-            </div>
+          {/* Glow behind phones */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="w-2/3 h-2/3 bg-primary/15 blur-[80px] rounded-full" />
+          </div>
+
+          {/* Left phone — Reminders (back-left, tilted) */}
+          <motion.div
+            className="absolute left-0 bottom-0 z-10"
+            style={{ transform: 'rotate(-6deg)' }}
+            initial={{ opacity: 0, x: -30, y: 20 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <img
+              src={screen4}
+              alt="Reminders screen"
+              className="w-[160px] md:w-[190px] drop-shadow-2xl"
+              data-testid="img-screen-reminders"
+            />
           </motion.div>
 
-          <motion.div 
-            className="flex-1"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+          {/* Center phone — Dashboard (front, no tilt) */}
+          <motion.div
+            className="relative z-20"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.6, delay: 0.05 }}
           >
-            <h2 className="text-4xl md:text-6xl font-bebas tracking-wide mb-6 uppercase leading-tight">
-              Powerful tools.<br />
-              <span className="text-primary">Zero friction.</span>
-            </h2>
-            <p className="text-xl text-muted-foreground mb-8">
-              We built FightHub to get out of your way. Spend less time behind a screen and more time on the mats.
-            </p>
+            <img
+              src={screen2}
+              alt="Dashboard screen"
+              className="w-[190px] md:w-[230px] drop-shadow-[0_20px_60px_rgba(204,19,19,0.35)]"
+              data-testid="img-screen-dashboard"
+            />
+          </motion.div>
 
-            <ul className="space-y-4">
-              {points.map((point, i) => (
-                <li key={i} className="flex items-center gap-3 text-lg">
-                  <CheckCircle2 className="text-primary h-6 w-6 flex-shrink-0" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+          {/* Right phone — Team Chat (back-right, tilted) */}
+          <motion.div
+            className="absolute right-0 bottom-0 z-10"
+            style={{ transform: 'rotate(6deg)' }}
+            initial={{ opacity: 0, x: 30, y: 20 }}
+            whileInView={{ opacity: 1, x: 0, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+          >
+            <img
+              src={screen3}
+              alt="Team chat screen"
+              className="w-[160px] md:w-[190px] drop-shadow-2xl"
+              data-testid="img-screen-chat"
+            />
           </motion.div>
         </div>
+
       </div>
     </section>
   );
