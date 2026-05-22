@@ -34,7 +34,7 @@ export default function Pricing() {
         style={{ background: 'radial-gradient(circle, rgba(204,19,19,0.2) 0%, transparent 70%)' }}
       />
 
-      <div className="container px-4 md:px-6 relative z-10">
+      <div className="w-full max-w-5xl mx-auto px-4 md:px-6 relative z-10">
         {/* Header */}
         <motion.div
           className="text-center mb-14"
