@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import ownerPhoto from '@assets/image_1779443091131.png';
+import ownerPhoto from '@assets/image_1779443170338.png';
+import textureBg from '@assets/image_1779443240811.png';
 import usaBoxingLogo from '@assets/USA_boxing_logo02_1_1779438918430.png';
 import fightCauseLogo from '@assets/FIGHT+CAUSE+(1)_1_1779438918430.png';
 import ringIcon from '@assets/Mask_group_(1)_1779438918431.png';
@@ -93,7 +94,7 @@ export default function FounderSection() {
             </div>
           </motion.div>
 
-          {/* Right: Photo with red circle and watermark text */}
+          {/* Right: Photo with texture background */}
           <motion.div
             className="relative flex items-center justify-center"
             initial={{ opacity: 0, x: 30 }}
@@ -101,44 +102,24 @@ export default function FounderSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            {/* Background watermark text */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-              <div className="flex flex-col items-start leading-none">
-                <span
-                  className="font-bebas text-[7rem] md:text-[9rem] leading-none tracking-tight"
-                  style={{ color: 'rgba(150,10,10,0.18)', fontWeight: 900 }}
-                >
-                  coach
-                </span>
-                <span
-                  className="font-bebas text-[7rem] md:text-[9rem] leading-none tracking-tight"
-                  style={{ color: 'rgba(150,10,10,0.18)', fontWeight: 900 }}
-                >
-                  Trai
-                </span>
-              </div>
+            {/* Diagonal texture background */}
+            <div
+              className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none"
+              style={{ opacity: 0.6 }}
+            >
+              <img
+                src={textureBg}
+                alt=""
+                className="w-full h-full object-cover"
+              />
             </div>
 
-            {/* Red circle background */}
-            <div
-              className="absolute rounded-full"
-              style={{
-                width: '340px',
-                height: '340px',
-                background: 'radial-gradient(circle, #CC1313 0%, #8a0a0a 70%, transparent 100%)',
-                opacity: 0.85,
-                top: '50%',
-                left: '50%',
-                transform: 'translate(-50%, -40%)',
-              }}
-            />
-
-            {/* Owner photo */}
+            {/* Owner photo — already has red oval composited in */}
             <div className="relative z-10">
               <img
                 src={ownerPhoto}
                 alt="Joshua Muñoz, Founder of FightStable"
-                className="w-[320px] md:w-[380px] object-contain drop-shadow-2xl"
+                className="w-[320px] md:w-[420px] object-contain"
               />
             </div>
           </motion.div>
