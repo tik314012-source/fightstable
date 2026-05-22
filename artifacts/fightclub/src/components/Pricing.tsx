@@ -1,106 +1,195 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Button } from '@/components/ui/button';
-import { Check } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import iconMembers from '@assets/Mask_group_(5)_1779439659357.png';
+import iconCard from '@assets/Mask_group_(6)_1779439659356.png';
+import iconBell from '@assets/Mask_group_(7)_1779439659356.png';
+import iconChat from '@assets/Mask_group_(8)_1779439659356.png';
+import iconGroup from '@assets/Mask_group_(9)_1779439659355.png';
+import iconPhone from '@assets/Mask_group_(10)_1779439659355.png';
+import iconShield from '@assets/Mask_group_(11)_1779439659355.png';
+
+const starterFeatures = [
+  { icon: iconMembers, text: 'Manage your Members' },
+  { icon: iconCard, text: 'Track Dues' },
+  { icon: iconBell, text: 'Automated Text\nand Email Reminders' },
+];
+
+const proFeatures = [
+  { icon: iconChat, text: 'Team Chat for your Club' },
+  { icon: iconGroup, text: 'Message Athletes\nin One Place' },
+  { icon: iconPhone, text: 'Replace Scattered\nGroup Texts' },
+];
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="py-24 bg-background relative">
-      <div className="container px-4 md:px-6">
-        <div className="text-center mb-16 max-w-3xl mx-auto">
-          <motion.h2 
-            className="text-4xl md:text-5xl font-bebas tracking-wide mb-4 uppercase"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            Simple pricing for clubs. <span className="text-primary">No hidden fees.</span>
-          </motion.h2>
-          <motion.p 
-            className="text-lg text-muted-foreground"
-            initial={{ opacity: 0, y: 20 }}
+    <section id="pricing" className="py-24 bg-black relative overflow-hidden">
+      {/* Red glow left */}
+      <div
+        className="absolute left-0 bottom-0 w-80 h-80 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(204,19,19,0.35) 0%, transparent 70%)' }}
+      />
+      {/* Red glow right */}
+      <div
+        className="absolute right-0 top-1/2 w-64 h-64 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(204,19,19,0.2) 0%, transparent 70%)' }}
+      />
+
+      <div className="container px-4 md:px-6 relative z-10">
+        {/* Header */}
+        <motion.div
+          className="text-center mb-14"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-primary mb-4">
+            Pricing
+          </p>
+          <h2 className="font-bebas text-5xl md:text-6xl lg:text-7xl text-white uppercase leading-tight mb-4">
+            Simple Pricing For Clubs.
+          </h2>
+          <p className="text-white/50 text-sm md:text-base max-w-md mx-auto">
+            Start with roster, dues tracking, and reminders. Add team communication when you're ready.
+          </p>
+        </motion.div>
+
+        {/* Cards */}
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {/* Left card: NO MONTHLY FEE */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex flex-col rounded-2xl p-8"
+            style={{
+              background: '#111111',
+              border: '1px solid rgba(204,19,19,0.5)',
+              boxShadow: '0 0 30px -8px rgba(204,19,19,0.2)',
+            }}
           >
-            Start for free, upgrade when you need more power.
-          </motion.p>
-        </div>
+            {/* Badge */}
+            <div className="flex justify-center mb-6">
+              <span
+                className="font-bebas text-sm tracking-[0.2em] text-white px-5 py-1.5 rounded-md"
+                style={{ border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.05)' }}
+              >
+                START HERE
+              </span>
+            </div>
 
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* Free Tier */}
+            {/* Price */}
+            <h3 className="font-bebas text-4xl md:text-5xl text-white mb-8 leading-tight">
+              No Monthly Fee
+            </h3>
+
+            {/* Features */}
+            <ul className="space-y-5 flex-1 mb-8">
+              {starterFeatures.map((f, i) => (
+                <li key={i} className="flex items-center gap-4">
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                    style={{ background: 'rgba(204,19,19,0.15)', border: '1px solid rgba(204,19,19,0.3)' }}
+                  >
+                    <img src={f.icon} alt="" className="w-7 h-7 object-contain" />
+                  </div>
+                  <span className="text-white/80 text-sm md:text-base font-medium whitespace-pre-line leading-tight">
+                    {f.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Info text */}
+            <p className="text-white/30 text-xs flex items-center gap-1.5 mb-6">
+              <span className="w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[10px] flex-shrink-0">i</span>
+              Platform and Payment processing applies
+            </p>
+
+            {/* CTA */}
+            <button
+              className="w-full font-bebas text-lg tracking-widest text-white py-3.5 rounded-lg transition-opacity hover:opacity-90"
+              style={{ background: '#CC1313' }}
+            >
+              Get Started Free
+            </button>
+          </motion.div>
+
+          {/* Right card: $25/MONTH */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
+            className="flex flex-col rounded-2xl p-8"
+            style={{
+              background: '#111111',
+              border: '1px solid rgba(204,19,19,0.5)',
+              boxShadow: '0 0 30px -8px rgba(204,19,19,0.2)',
+            }}
           >
-            <Card className="flex flex-col h-full bg-card border-border/50">
-              <CardHeader>
-                <CardTitle className="text-2xl font-bebas tracking-wider text-muted-foreground">STARTER</CardTitle>
-                <div className="mt-4 flex items-baseline text-6xl font-bebas">
-                  $0
-                  <span className="ml-1 text-xl text-muted-foreground font-sans tracking-normal">/month</span>
-                </div>
-                <CardDescription className="mt-2 text-base">Perfect for new or small clubs just getting started.</CardDescription>
-              </CardHeader>
-              <CardContent className="flex-1">
-                <ul className="space-y-4">
-                  {['Up to 50 active members', 'Basic attendance tracking', 'Digital waivers', 'Email support'].map((feature) => (
-                    <li key={feature} className="flex items-center gap-3">
-                      <Check className="h-5 w-5 text-primary" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-              <CardFooter>
-                <Button className="w-full font-bebas text-lg tracking-wide h-12" variant="outline">
-                  Get Started Free
-                </Button>
-              </CardFooter>
-            </Card>
-          </motion.div>
+            {/* Badge */}
+            <div className="flex justify-center mb-6">
+              <span
+                className="font-bebas text-sm tracking-[0.2em] text-white px-5 py-1.5 rounded-md"
+                style={{ border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.05)' }}
+              >
+                ADD TEAM COMMUNICATION
+              </span>
+            </div>
 
-          {/* Pro Tier */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <Card className="flex flex-col h-full bg-card border-primary relative overflow-hidden shadow-[0_0_30px_-10px_rgba(219,39,39,0.3)]">
-              <div className="absolute top-0 right-0 bg-primary text-white text-xs font-bold px-3 py-1 rounded-bl-lg uppercase tracking-wider">
-                Most Popular
-              </div>
-              <CardHeader>
-                <CardTitle className="text-2xl font-bebas tracking-wider text-primary">PRO</CardTitle>
-                <div className="mt-4 flex items-baseline text-6xl font-bebas">
-                  $49
-                  <span className="ml-1 text-xl text-muted-foreground font-sans tracking-normal">/club/month</span>
-                </div>
-                <CardDescription className="mt-2 text-base">Everything you need to run and scale a professional gym.</CardDescription>
-              </CardHeader>
-              <CardContent className="flex-1">
-                <ul className="space-y-4">
-                  {['Unlimited active members', 'Automated recurring billing', 'Mass SMS & Email messaging', 'Rank & belt promotions tracking', 'Priority 24/7 support'].map((feature) => (
-                    <li key={feature} className="flex items-center gap-3">
-                      <Check className="h-5 w-5 text-primary" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-              <CardFooter>
-                <Button className="w-full font-bebas text-lg tracking-wide h-12 btn-glow">
-                  Start Pro Trial
-                </Button>
-              </CardFooter>
-            </Card>
+            {/* Price */}
+            <div className="mb-8">
+              <span className="font-bebas text-4xl md:text-5xl text-primary leading-tight">
+                $25
+              </span>
+              <span className="font-bebas text-2xl text-primary ml-1">
+                / MONTH
+              </span>
+            </div>
+
+            {/* Features */}
+            <ul className="space-y-5 flex-1 mb-8">
+              {proFeatures.map((f, i) => (
+                <li key={i} className="flex items-center gap-4">
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                    style={{ background: 'rgba(204,19,19,0.15)', border: '1px solid rgba(204,19,19,0.3)' }}
+                  >
+                    <img src={f.icon} alt="" className="w-7 h-7 object-contain" />
+                  </div>
+                  <span className="text-white/80 text-sm md:text-base font-medium whitespace-pre-line leading-tight">
+                    {f.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Spacer to align button with left card */}
+            <div className="mb-6" />
+
+            {/* CTA */}
+            <button
+              className="w-full font-bebas text-lg tracking-widest text-white py-3.5 rounded-lg transition-opacity hover:opacity-90"
+              style={{ background: '#CC1313' }}
+            >
+              Unlock Team Chat
+            </button>
           </motion.div>
         </div>
+
+        {/* Bottom guarantee */}
+        <motion.div
+          className="flex items-center justify-center gap-2 mt-10"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+        >
+          <img src={iconShield} alt="" className="w-5 h-5 object-contain" />
+          <span className="text-white/50 text-sm">No contracts. Cancel anytime.</span>
+        </motion.div>
       </div>
     </section>
   );
