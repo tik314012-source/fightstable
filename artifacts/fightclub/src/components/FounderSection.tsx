@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import ownerPhoto from '@assets/owner_02_1_1779438918432.png';
+import ownerPhoto from '@assets/image_1779443091131.png';
 import usaBoxingLogo from '@assets/USA_boxing_logo02_1_1779438918430.png';
 import fightCauseLogo from '@assets/FIGHT+CAUSE+(1)_1_1779438918430.png';
 import ringIcon from '@assets/Mask_group_(1)_1779438918431.png';
