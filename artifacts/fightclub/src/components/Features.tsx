@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
-import { Users, DollarSign, MessageCircle } from 'lucide-react';
 import gymImg from '@assets/Mask_group_1779437333347.png';
+import iconManage from '@assets/Mask_group_(2)_1779442281269.png';
+import iconPayments from '@assets/Mask_group_(3)_1779442281269.png';
+import iconChat from '@assets/Mask_group_(4)_1779442281269.png';
 
 const marqueeItems = [
   'Fitness', 'Fightclub', 'Boxing', 'MMA', 'Coach', 'Health', 'Fitness', 'Fightclub', 'Boxing', 'MMA', 'Coach', 'Health',
@@ -8,17 +10,17 @@ const marqueeItems = [
 
 const features = [
   {
-    icon: <Users className="h-7 w-7 text-primary" />,
+    icon: iconManage,
     title: 'MANAGE',
     description: 'Keep a clear view of your athletes and their status.',
   },
   {
-    icon: <DollarSign className="h-7 w-7 text-primary" />,
+    icon: iconPayments,
     title: 'PAYMENTS',
     description: 'Track dues and send reminders without chasing them down.',
   },
   {
-    icon: <MessageCircle className="h-7 w-7 text-primary" />,
+    icon: iconChat,
     title: 'TEAM CHAT',
     description: 'Communicate with your athletes in one place.',
   },
@@ -114,7 +116,7 @@ export default function Features() {
               >
                 {/* Icon box */}
                 <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  {feature.icon}
+                  <img src={feature.icon} alt={feature.title} className="w-7 h-7 object-contain" />
                 </div>
                 <div>
                   <p className="font-bebas text-lg tracking-wider text-white mb-0.5">{feature.title}</p>
