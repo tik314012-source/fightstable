@@ -8,7 +8,7 @@ export default function Footer() {
   return (
     <footer className="bg-black border-t border-white/5">
       {/* Main footer grid */}
-      <div className="container px-4 md:px-6 py-16">
+      <div className="w-full max-w-6xl mx-auto px-4 md:px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Col 1: Logo + description */}
           <div className="md:col-span-1">
@@ -99,7 +99,7 @@ export default function Footer() {
 
       {/* Bottom copyright bar */}
       <div style={{ background: '#1a0a0a' }} className="py-4">
-        <div className="container px-4 md:px-6">
+        <div className="w-full max-w-6xl mx-auto px-4 md:px-6">
           <p className="text-white/30 text-xs">
             Copyright &copy; 2026 All Rights Reserved.
           </p>
