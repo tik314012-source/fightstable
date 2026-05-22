@@ -8,6 +8,7 @@ import PaymentMethods from '@/components/PaymentMethods';
 import MobileApp from '@/components/MobileApp';
 import Pricing from '@/components/Pricing';
 import FAQ from '@/components/FAQ';
+import CTASection from '@/components/CTASection';
 import Footer from '@/components/Footer';
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
         <MobileApp />
         <Pricing />
         <FAQ />
+        <CTASection />
       </main>
       <Footer />
     </div>

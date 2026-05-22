@@ -1,73 +1,108 @@
 import React from 'react';
-import { Link } from 'wouter';
-import { Instagram, Twitter, Facebook, Youtube } from 'lucide-react';
+import fightStableLogo from '@assets/Final_File_03_2_(1)_1779442133580.png';
+import igIcon from '@assets/objects_1779442133579.png';
+import fbIcon from '@assets/Vector_(1)_1779442133579.png';
+import xIcon from '@assets/Vector_(2)_1779442133579.png';
 
 export default function Footer() {
   return (
-    <footer className="bg-background border-t border-border/40 pt-16 pb-8">
-      <div className="container px-4 md:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+    <footer className="bg-black border-t border-white/5">
+      {/* Main footer grid */}
+      <div className="container px-4 md:px-6 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+          {/* Col 1: Logo + description */}
           <div className="md:col-span-1">
-            <Link href="/" className="inline-block mb-4">
-              <span className="font-bebas text-3xl tracking-wider text-primary">FIGHT<span className="text-foreground">HUB</span></span>
-            </Link>
-            <p className="text-muted-foreground mb-6">
-              The ultimate management platform built specifically for boxing, MMA, and combat sports gyms.
+            <a href="/" className="inline-block mb-5">
+              <img
+                src={fightStableLogo}
+                alt="FightStable"
+                className="h-10 object-contain"
+              />
+            </a>
+            <p className="text-white/40 text-sm leading-relaxed max-w-xs">
+              The all-in-one platform for Combat Sports Gym/clubs and coaches. Membership, payments, and communication – in one place.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                <Instagram className="h-5 w-5" />
+          </div>
+
+          {/* Col 2: Product */}
+          <div>
+            <h4 className="font-bebas text-lg tracking-[0.15em] text-white mb-5 uppercase">
+              Product
+            </h4>
+            <ul className="space-y-3">
+              {['Features', 'Pricing', 'Reviews'].map((item) => (
+                <li key={item}>
+                  <a
+                    href="#"
+                    className="text-white/40 text-sm hover:text-white transition-colors flex items-center gap-2"
+                  >
+                    <span className="text-white/20">·</span> {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 3: Resources */}
+          <div>
+            <h4 className="font-bebas text-lg tracking-[0.15em] text-white mb-5 uppercase">
+              Resources
+            </h4>
+            <ul className="space-y-3">
+              {['Help Center', 'Privacy Policy', 'Terms of Service'].map((item) => (
+                <li key={item}>
+                  <a
+                    href="#"
+                    className="text-white/40 text-sm hover:text-white transition-colors flex items-center gap-2"
+                  >
+                    <span className="text-white/20">·</span> {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 4: Follow Us */}
+          <div>
+            <h4 className="font-bebas text-lg tracking-[0.15em] text-white mb-5 uppercase">
+              Follow Us
+            </h4>
+            <div className="flex gap-3">
+              {/* Instagram */}
+              <a
+                href="#"
+                className="w-10 h-10 rounded-full flex items-center justify-center transition-opacity hover:opacity-80"
+                style={{ background: '#CC1313' }}
+              >
+                <img src={igIcon} alt="Instagram" className="w-5 h-5 object-contain" />
               </a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                <Twitter className="h-5 w-5" />
+              {/* Facebook */}
+              <a
+                href="#"
+                className="w-10 h-10 rounded-full flex items-center justify-center transition-opacity hover:opacity-80"
+                style={{ background: '#CC1313' }}
+              >
+                <img src={fbIcon} alt="Facebook" className="w-4 h-4 object-contain" />
               </a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-muted-foreground hover:text-primary transition-colors">
-                <Youtube className="h-5 w-5" />
+              {/* X / Twitter */}
+              <a
+                href="#"
+                className="w-10 h-10 rounded-full flex items-center justify-center transition-opacity hover:opacity-80"
+                style={{ background: '#CC1313' }}
+              >
+                <img src={xIcon} alt="X" className="w-4 h-4 object-contain" />
               </a>
             </div>
           </div>
-          
-          <div>
-            <h4 className="font-bebas text-xl tracking-wide mb-4">Product</h4>
-            <ul className="space-y-3">
-              <li><a href="#features" className="text-muted-foreground hover:text-white transition-colors">Features</a></li>
-              <li><a href="#pricing" className="text-muted-foreground hover:text-white transition-colors">Pricing</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-white transition-colors">Mobile App</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-white transition-colors">Integrations</a></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="font-bebas text-xl tracking-wide mb-4">Resources</h4>
-            <ul className="space-y-3">
-              <li><a href="#" className="text-muted-foreground hover:text-white transition-colors">Help Center</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-white transition-colors">Coach Blog</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-white transition-colors">Gym Growth Guide</a></li>
-              <li><a href="#faq" className="text-muted-foreground hover:text-white transition-colors">FAQ</a></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4 className="font-bebas text-xl tracking-wide mb-4">Company</h4>
-            <ul className="space-y-3">
-              <li><a href="#" className="text-muted-foreground hover:text-white transition-colors">About Us</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-white transition-colors">Contact</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-white transition-colors">Terms of Service</a></li>
-            </ul>
-          </div>
         </div>
-        
-        <div className="pt-8 border-t border-border/40 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} FightHub SaaS. All rights reserved.
+      </div>
+
+      {/* Bottom copyright bar */}
+      <div style={{ background: '#1a0a0a' }} className="py-4">
+        <div className="container px-4 md:px-6">
+          <p className="text-white/30 text-xs">
+            Copyright &copy; 2026 All Rights Reserved.
           </p>
-          <div className="text-muted-foreground text-sm">
-            Built for Coaches, by Coaches.
-          </div>
         </div>
       </div>
     </footer>
