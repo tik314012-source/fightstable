@@ -42,7 +42,7 @@ export default function FounderSection() {
         ))}
       </div>
 
-      <div className="container px-4 md:px-6 relative z-10">
+      <div className="w-full max-w-6xl mx-auto px-4 md:px-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-0 items-center">
           {/* Left: Text content */}
           <motion.div
