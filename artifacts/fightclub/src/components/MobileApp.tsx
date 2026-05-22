@@ -67,38 +67,52 @@ export default function MobileApp() {
 
           {/* Right: Phone mockup */}
           <motion.div
-            className="flex justify-center md:justify-end items-center relative"
+            className="flex justify-center md:justify-end items-center relative py-8"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            {/* Back phone (slightly behind) */}
+            {/* Back phone (tilted behind) */}
             <div
-              className="absolute right-8 top-4 w-48 md:w-56 h-[380px] md:h-[440px] rounded-[2.5rem] border border-white/10 shadow-2xl"
-              style={{ background: '#0f0f0f', transform: 'rotate(6deg) translateX(40px)' }}
+              className="absolute w-48 md:w-52 h-[370px] md:h-[420px] rounded-[2.5rem] shadow-2xl"
+              style={{
+                background: 'linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%)',
+                border: '1.5px solid rgba(255,255,255,0.12)',
+                transform: 'rotate(8deg) translateX(60px) translateY(10px)',
+                zIndex: 1,
+              }}
             />
 
             {/* Front phone */}
             <div
-              className="relative w-52 md:w-60 h-[400px] md:h-[460px] rounded-[2.5rem] border border-white/15 shadow-2xl flex flex-col items-center justify-center"
-              style={{ background: '#0a0a0a' }}
+              className="relative w-52 md:w-60 h-[400px] md:h-[460px] rounded-[2.5rem] shadow-2xl flex flex-col items-center justify-center"
+              style={{
+                background: 'linear-gradient(160deg, #1c1c1c 0%, #111111 60%, #0d0d0d 100%)',
+                border: '1.5px solid rgba(255,255,255,0.18)',
+                zIndex: 2,
+              }}
             >
-              {/* Notch */}
-              <div className="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-5 bg-black rounded-full" />
+              {/* Dynamic island / notch */}
+              <div className="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-full" />
 
-              {/* Logo on phone screen */}
-              <img
-                src={hexLogo}
-                alt="FightStable"
-                className="w-28 h-28 object-contain opacity-90"
-              />
-              <span className="font-bebas text-2xl tracking-widest text-white mt-3">
-                FIGHT<span className="text-primary">STABLE</span>
-              </span>
+              {/* Screen content */}
+              <div className="flex flex-col items-center">
+                <img
+                  src={hexLogo}
+                  alt="FightStable"
+                  className="w-24 h-24 object-contain mb-4"
+                />
+                <span className="font-bebas text-2xl tracking-widest text-white">
+                  FIGHT<span className="text-primary">STABLE</span>
+                </span>
+              </div>
 
               {/* Home bar */}
-              <div className="absolute bottom-4 w-24 h-1 bg-white/30 rounded-full" />
+              <div
+                className="absolute bottom-5 w-28 h-[4px] rounded-full"
+                style={{ background: 'rgba(255,255,255,0.25)' }}
+              />
             </div>
           </motion.div>
         </div>
