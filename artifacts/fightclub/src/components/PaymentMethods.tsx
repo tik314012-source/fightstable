@@ -68,7 +68,7 @@ export default function PaymentMethods() {
       <div className="absolute right-0 top-1/2 -translate-y-1/2 w-64 h-64 rounded-full pointer-events-none"
         style={{ background: 'radial-gradient(circle, rgba(204,19,19,0.25) 0%, transparent 70%)' }} />
 
-      <div className="container px-4 md:px-6 text-center relative z-10">
+      <div className="w-full max-w-5xl mx-auto px-4 md:px-6 text-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
