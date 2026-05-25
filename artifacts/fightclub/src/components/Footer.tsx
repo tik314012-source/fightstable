@@ -1,5 +1,5 @@
 import React from 'react';
-import fightStableLogo from '@assets/image_1779688530744.png';
+import fightStableLogo from '@assets/Final_File_03_2_(2)_1779688967231.png';
 import igIcon from '@assets/objects_1779442133579.png';
 import fbIcon from '@assets/Vector_(1)_1779442133579.png';
 import xIcon from '@assets/Vector_(2)_1779442133579.png';
@@ -16,7 +16,7 @@ export default function Footer() {
               <img
                 src={fightStableLogo}
                 alt="FightStable"
-                className="h-10 object-contain"
+                className="h-12 w-auto object-contain"
               />
             </a>
             <p className="text-white/40 text-sm leading-relaxed max-w-xs">
