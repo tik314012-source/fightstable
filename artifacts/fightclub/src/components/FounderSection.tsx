@@ -27,20 +27,29 @@ const credentials = [
 export default function FounderSection() {
   return (
     <section className="relative bg-black overflow-hidden py-20 md:py-28">
-      {/* Watermark: repeated FIGHT STA vertically centered */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-0 pointer-events-none select-none z-0 overflow-hidden">
-        {Array.from({ length: 8 }).map((_, i) => (
-          <span
-            key={i}
-            className="font-bebas text-5xl md:text-6xl leading-tight tracking-wider whitespace-nowrap"
-            style={{
-              color: i === 4 ? '#CC1313' : 'rgba(255,255,255,0.06)',
-              fontWeight: 900,
-            }}
-          >
-            FIGHT STA
-          </span>
-        ))}
+      {/* Watermark: repeated FIGHT STA vertically on left — Figma style */}
+      <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-center pointer-events-none select-none z-0 overflow-hidden">
+        {Array.from({ length: 8 }).map((_, i) => {
+          const colors = [
+            'rgba(255,255,255,0.12)',
+            '#CC1313',
+            'rgba(255,255,255,0.07)',
+            '#CC1313',
+            'rgba(255,255,255,0.10)',
+            'rgba(255,255,255,0.05)',
+            '#CC1313',
+            'rgba(255,255,255,0.08)',
+          ];
+          return (
+            <span
+              key={i}
+              className="font-bebas text-6xl md:text-7xl lg:text-8xl leading-tight tracking-widest whitespace-nowrap"
+              style={{ color: colors[i], fontWeight: 900 }}
+            >
+              FIGHT STA
+            </span>
+          );
+        })}
       </div>
 
       <div className="w-full max-w-6xl mx-auto px-4 md:px-6 relative z-10">
