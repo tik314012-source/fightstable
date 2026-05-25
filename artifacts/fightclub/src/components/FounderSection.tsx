@@ -27,8 +27,8 @@ const credentials = [
 export default function FounderSection() {
   return (
     <section className="relative bg-black overflow-hidden py-20 md:py-28">
-      {/* Watermark: repeated FIGHT STA vertically on left */}
-      <div className="absolute left-0 top-0 bottom-0 flex flex-col justify-center gap-0 pointer-events-none select-none z-0 pl-4 md:pl-8">
+      {/* Watermark: repeated FIGHT STA vertically centered */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-0 pointer-events-none select-none z-0 overflow-hidden">
         {Array.from({ length: 8 }).map((_, i) => (
           <span
             key={i}
