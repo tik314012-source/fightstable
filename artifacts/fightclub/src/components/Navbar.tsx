@@ -2,7 +2,7 @@ import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Menu } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import navLogo from '@assets/image_1779687294082.png';
+import navLogo from '@assets/Final_File_03_2_1779688281795.png';
 
 export default function Navbar() {
   return (
@@ -10,8 +10,11 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 flex h-16 items-center justify-between">
 
         {/* Logo */}
-        <Link href="/" className="flex items-center" data-testid="link-logo">
-          <img src={navLogo} alt="FightStable" className="h-10 object-contain" />
+        <Link href="/" className="flex items-center gap-2.5" data-testid="link-logo">
+          <img src={navLogo} alt="FightStable" className="h-9 w-9 object-contain" />
+          <span className="font-bebas text-xl tracking-wider text-white">
+            FIGHT<span className="text-primary">STABLE</span>
+          </span>
         </Link>
 
         {/* Desktop Nav */}
