@@ -23,15 +23,15 @@ const proFeatures = [
 export default function Pricing() {
   return (
     <section id="pricing" className="py-24 bg-black relative overflow-hidden">
-      {/* Red glow left */}
+      {/* Red glow bottom-left — Figma style */}
       <div
-        className="absolute left-0 bottom-0 w-80 h-80 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(204,19,19,0.35) 0%, transparent 70%)' }}
+        className="absolute left-0 bottom-0 w-[600px] h-[600px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(204,19,19,0.5) 0%, transparent 65%)' }}
       />
-      {/* Red glow right */}
+      {/* Red glow bottom-right — Figma style */}
       <div
-        className="absolute right-0 top-1/2 w-64 h-64 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(204,19,19,0.2) 0%, transparent 70%)' }}
+        className="absolute right-0 bottom-0 w-[600px] h-[600px] pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(204,19,19,0.5) 0%, transparent 65%)' }}
       />
 
       <div className="w-full max-w-5xl mx-auto px-4 md:px-6 relative z-10">
@@ -64,23 +64,23 @@ export default function Pricing() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="flex flex-col rounded-2xl p-8"
             style={{
-              background: '#111111',
+              background: '#1a1a1a',
               border: '1px solid rgba(204,19,19,0.5)',
-              boxShadow: '0 0 30px -8px rgba(204,19,19,0.2)',
+              boxShadow: '0 0 40px -10px rgba(204,19,19,0.25)',
             }}
           >
             {/* Badge */}
             <div className="flex justify-center mb-6">
               <span
                 className="font-bebas text-sm tracking-[0.2em] text-white px-5 py-1.5 rounded-md"
-                style={{ border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.05)' }}
+                style={{ border: '1px solid rgba(255,255,255,0.25)', background: 'rgba(255,255,255,0.05)' }}
               >
                 START HERE
               </span>
             </div>
 
             {/* Price */}
-            <h3 className="font-bebas text-4xl md:text-5xl text-white mb-8 leading-tight">
+            <h3 className="font-bebas text-5xl md:text-6xl text-white mb-8 leading-tight">
               No Monthly Fee
             </h3>
 
@@ -124,27 +124,27 @@ export default function Pricing() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="flex flex-col rounded-2xl p-8"
             style={{
-              background: '#111111',
+              background: '#1a1a1a',
               border: '1px solid rgba(204,19,19,0.5)',
-              boxShadow: '0 0 30px -8px rgba(204,19,19,0.2)',
+              boxShadow: '0 0 40px -10px rgba(204,19,19,0.25)',
             }}
           >
             {/* Badge */}
             <div className="flex justify-center mb-6">
               <span
                 className="font-bebas text-sm tracking-[0.2em] text-white px-5 py-1.5 rounded-md"
-                style={{ border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.05)' }}
+                style={{ border: '1px solid rgba(255,255,255,0.25)', background: 'rgba(255,255,255,0.05)' }}
               >
                 ADD TEAM COMMUNICATION
               </span>
             </div>
 
             {/* Price */}
-            <div className="mb-8">
-              <span className="font-bebas text-4xl md:text-5xl text-primary leading-tight">
+            <div className="flex items-baseline gap-1 mb-8">
+              <span className="font-bebas text-6xl md:text-7xl text-primary leading-none">
                 $25
               </span>
-              <span className="font-bebas text-2xl text-primary ml-1">
+              <span className="font-bebas text-xl text-primary tracking-widest">
                 / MONTH
               </span>
             </div>
