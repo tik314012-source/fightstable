@@ -47,7 +47,7 @@ export default function FounderSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-0 items-center">
           {/* Left: Text content */}
           <motion.div
-            className="md:pl-16"
+            className=""
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
