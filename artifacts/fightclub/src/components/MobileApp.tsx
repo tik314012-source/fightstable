@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import appStoreBadge from '@assets/App_Store_2_1779439327755.png';
 import googlePlayBadge from '@assets/Google_Play_2_1779439327755.png';
-import hexLogo from '@assets/Final_File_03_2_1779688172330.png';
+import phoneMockup from '@assets/app_screen_07_1_(1)_1779689078536.png';
 
 export default function MobileApp() {
   return (
@@ -65,55 +65,19 @@ export default function MobileApp() {
             </div>
           </motion.div>
 
-          {/* Right: Phone mockup */}
+          {/* Right: Real phone mockup image */}
           <motion.div
-            className="flex justify-center md:justify-end items-center relative py-8"
+            className="flex justify-center md:justify-end items-center"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            {/* Back phone (tilted behind) */}
-            <div
-              className="absolute w-48 md:w-52 h-[370px] md:h-[420px] rounded-[2.5rem] shadow-2xl"
-              style={{
-                background: 'linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 100%)',
-                border: '1.5px solid rgba(255,255,255,0.12)',
-                transform: 'rotate(8deg) translateX(60px) translateY(10px)',
-                zIndex: 1,
-              }}
+            <img
+              src={phoneMockup}
+              alt="FightStable Mobile App"
+              className="w-full max-w-[420px] md:max-w-[500px] object-contain drop-shadow-2xl"
             />
-
-            {/* Front phone */}
-            <div
-              className="relative w-52 md:w-60 h-[400px] md:h-[460px] rounded-[2.5rem] shadow-2xl flex flex-col items-center justify-center"
-              style={{
-                background: 'linear-gradient(160deg, #1c1c1c 0%, #111111 60%, #0d0d0d 100%)',
-                border: '1.5px solid rgba(255,255,255,0.18)',
-                zIndex: 2,
-              }}
-            >
-              {/* Dynamic island / notch */}
-              <div className="absolute top-5 left-1/2 -translate-x-1/2 w-24 h-6 bg-black rounded-full" />
-
-              {/* Screen content */}
-              <div className="flex flex-col items-center">
-                <img
-                  src={hexLogo}
-                  alt="FightStable"
-                  className="w-24 h-24 object-contain mb-4"
-                />
-                <span className="font-bebas text-2xl tracking-widest text-white">
-                  FIGHT<span className="text-primary">STABLE</span>
-                </span>
-              </div>
-
-              {/* Home bar */}
-              <div
-                className="absolute bottom-5 w-28 h-[4px] rounded-full"
-                style={{ background: 'rgba(255,255,255,0.25)' }}
-              />
-            </div>
           </motion.div>
         </div>
       </div>
