@@ -83,7 +83,7 @@ export default function FAQ() {
                   onClick={() => setOpenIndex(isOpen ? -1 : i)}
                   className="w-full flex items-center gap-4 px-5 py-4 rounded-xl text-left transition-colors"
                   style={{
-                    background: '#111111',
+                    background: '#000000',
                     border: `1px solid ${isOpen ? 'rgba(204,19,19,0.7)' : 'rgba(204,19,19,0.35)'}`,
                     boxShadow: isOpen ? '0 0 20px -6px rgba(204,19,19,0.3)' : 'none',
                   }}
