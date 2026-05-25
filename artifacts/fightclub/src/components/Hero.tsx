@@ -6,25 +6,32 @@ export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-black min-h-[90vh] flex items-center">
 
-      {/* Subtle background grid */}
-      <div
-        className="absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage: `linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
-        }}
-      />
-
-      {/* Red glow behind fighter */}
-      <div className="absolute right-0 top-0 w-1/2 h-full">
-        <div className="absolute inset-0 bg-gradient-to-l from-primary/30 via-primary/10 to-transparent" />
-        <div className="absolute bottom-0 right-0 w-3/4 h-3/4 bg-primary/20 blur-[120px] rounded-full" />
+      {/* Full-bleed fighter image */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={fighterImg}
+          alt="Combat sports fighter"
+          className="w-full h-full object-cover object-center"
+          style={{
+            maskImage: 'linear-gradient(to right, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.5) 40%, black 100%)',
+            WebkitMaskImage: 'linear-gradient(to right, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.5) 40%, black 100%)',
+          }}
+        />
+        {/* Dark overlay on left for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
+        {/* Bottom fade */}
+        <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-black to-transparent" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center py-20 lg:py-0 min-h-[90vh]">
+      {/* Red glow bottom-left */}
+      <div
+        className="absolute bottom-0 left-0 w-[500px] h-[400px] pointer-events-none z-0"
+        style={{ background: 'radial-gradient(ellipse at bottom left, rgba(204,19,19,0.35) 0%, transparent 65%)' }}
+      />
 
-        {/* Left: Content */}
-        <div className="flex flex-col justify-center">
+      {/* Content */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-24">
+        <div className="max-w-2xl">
 
           {/* Badge */}
           <motion.div
@@ -33,7 +40,7 @@ export default function Hero() {
             transition={{ duration: 0.4 }}
           >
             <span
-              className="inline-block mb-6 py-1.5 px-4 rounded-sm bg-primary text-white text-xs font-bold tracking-widest uppercase"
+              className="inline-block mb-6 py-1.5 px-4 rounded-sm bg-primary text-white text-xs font-bold tracking-widest"
               data-testid="badge-brand"
             >
               FightStable
@@ -48,10 +55,10 @@ export default function Hero() {
             transition={{ duration: 0.45, delay: 0.08 }}
             data-testid="heading-hero"
           >
-            <span className="block text-5xl md:text-6xl lg:text-7xl text-white">
+            <span className="block text-4xl md:text-5xl lg:text-[4rem] xl:text-[4.5rem] text-white whitespace-nowrap">
               BUILT FOR <span className="text-primary">BOXING, MMA</span> AND
             </span>
-            <span className="block text-5xl md:text-6xl lg:text-7xl text-primary">
+            <span className="block text-4xl md:text-5xl lg:text-[4rem] xl:text-[4.5rem] text-primary whitespace-nowrap">
               OTHER COMBAT SPORTS GYMS
             </span>
           </motion.h1>
@@ -69,7 +76,7 @@ export default function Hero() {
 
           {/* Description */}
           <motion.p
-            className="text-sm md:text-base text-gray-400 mb-10 max-w-md leading-relaxed"
+            className="text-sm md:text-base text-gray-400 mb-10 max-w-sm leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.22 }}
@@ -102,29 +109,7 @@ export default function Hero() {
             </Button>
           </motion.div>
         </div>
-
-        {/* Right: Fighter Photo */}
-        <motion.div
-          className="relative flex items-end justify-center lg:justify-end h-full"
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          {/* Red glow circle under photo */}
-          <div className="absolute bottom-0 right-0 w-4/5 h-4/5 bg-primary/15 blur-[80px] rounded-full pointer-events-none" />
-
-          <img
-            src={fighterImg}
-            alt="Combat sports fighter"
-            className="relative z-10 w-full max-w-lg lg:max-w-full h-auto object-cover object-top max-h-[85vh]"
-            style={{ maskImage: 'linear-gradient(to bottom, black 60%, transparent 100%)' }}
-            data-testid="img-fighter"
-          />
-        </motion.div>
       </div>
-
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-black to-transparent pointer-events-none" />
     </section>
   );
 }
