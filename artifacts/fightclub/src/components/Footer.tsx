@@ -1,5 +1,5 @@
 import React from 'react';
-import fightStableLogo from '@assets/Final_File_03_2_1779688172330.png';
+import fightStableLogo from '@assets/image_1779688530744.png';
 import igIcon from '@assets/objects_1779442133579.png';
 import fbIcon from '@assets/Vector_(1)_1779442133579.png';
 import xIcon from '@assets/Vector_(2)_1779442133579.png';
