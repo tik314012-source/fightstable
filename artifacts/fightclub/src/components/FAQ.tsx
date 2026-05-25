@@ -43,10 +43,10 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="py-24 bg-black relative overflow-hidden">
-      {/* Red glow bottom-left */}
+      {/* Red glow right side — Figma style */}
       <div
-        className="absolute bottom-0 left-0 w-96 h-96 pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(204,19,19,0.3) 0%, transparent 70%)' }}
+        className="absolute top-1/2 -translate-y-1/2 right-0 w-96 h-96 pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(204,19,19,0.35) 0%, transparent 70%)' }}
       />
 
       <div className="w-full max-w-3xl mx-auto px-4 md:px-6 relative z-10">
@@ -93,11 +93,11 @@ export default function FAQ() {
                     className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-bebas text-base text-white"
                     style={{ background: '#CC1313' }}
                   >
-                    {i + 1}
+                    {i + 1}.
                   </span>
 
                   {/* Question text */}
-                  <span className="flex-1 text-white font-medium text-base md:text-lg">
+                  <span className="flex-1 text-white font-medium text-base md:text-lg tracking-wide">
                     {faq.question}
                   </span>
 
