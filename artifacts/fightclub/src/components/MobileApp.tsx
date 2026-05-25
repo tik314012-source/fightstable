@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import appStoreBadge from '@assets/App_Store_2_1779439327755.png';
 import googlePlayBadge from '@assets/Google_Play_2_1779439327755.png';
-import hexLogo from '@assets/Final_File_03_2_1779438918431.png';
+import hexLogo from '@assets/Final_File_03_2_1779688172330.png';
 
 export default function MobileApp() {
   return (
